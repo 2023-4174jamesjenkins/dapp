@@ -3,6 +3,7 @@ import { WebbWeb3Provider } from '@webb-dapp/react-environment/api-providers/web
 import { InteractiveFeedback, WebbErrorCodes } from '@webb-dapp/utils/webb-error';
 
 export function unsupportedChain(): InteractiveFeedback {
+  let interactiveFeedback: InteractiveFeedback;
   const feedbackBody = InteractiveFeedback.feedbackEntries([
     {
       header: 'Switched to unsupported chain',
@@ -30,7 +31,7 @@ export function unsupportedChain(): InteractiveFeedback {
       'success'
     )
     .actions();
-  return new InteractiveFeedback(
+  interactiveFeedback = new InteractiveFeedback(
     'error',
     actions,
     () => {
@@ -39,4 +40,5 @@ export function unsupportedChain(): InteractiveFeedback {
     feedbackBody,
     WebbErrorCodes.UnsupportedChain
   );
+  return interactiveFeedback;
 }
