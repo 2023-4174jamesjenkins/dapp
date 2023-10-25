@@ -1,4 +1,4 @@
-import { FaucetIcon } from '@webb-tools/icons';
+import { FaucetIcon, TangleIcon } from '@webb-tools/icons';
 import {
   Breadcrumbs,
   BreadcrumbsItem,
@@ -7,6 +7,7 @@ import {
   NavigationMenuContent,
   NavigationMenuTrigger,
   SideBarMenu,
+  TangleLogo,
 } from '@webb-tools/webb-ui-components';
 import {
   BRIDGE_URL,
@@ -15,6 +16,7 @@ import {
   TANGLE_MKT_URL,
   TANGLE_STANDALONE_EXPLORER_URL,
 } from '@webb-tools/webb-ui-components/constants';
+import Link from 'next/link';
 import { type FC } from 'react';
 
 import { TANGLE_DOCS_URL } from '../constants';
@@ -25,7 +27,16 @@ const Header: FC = () => {
     <header className="flex items-center justify-between pt-6 pb-4">
       <div className="flex items-center gap-2">
         <SideBarMenu {...sideBarProps} className="lg:hidden" />
-        <Breadcrumbs className="hidden md:block">
+
+        <Link href="/">
+          {/* Show Icon on mobile */}
+          <TangleIcon className="md:hidden" size="lg" />
+
+          {/* Show Logo with name on mobile */}
+          <TangleLogo className="hidden md:block lg:hidden" />
+        </Link>
+
+        <Breadcrumbs className="hidden lg:block">
           <BreadcrumbsItem icon={<FaucetIcon />} isLast={true}>
             Faucet
           </BreadcrumbsItem>
