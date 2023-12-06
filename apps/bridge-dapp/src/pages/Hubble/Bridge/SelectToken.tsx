@@ -50,6 +50,15 @@ const SelectToken: FC = () => {
     return undefined;
   }, [apiConfig.currencies, searhParams, srcTypedChainId]);
 
+  const alertTitle = useMemo(() => {
+    switch (currentTxType) {
+      case 'deposit':
+        return 'The availability of shielded pools is determined by your selected source chain and token.';
+      default:
+        return 'The availability of shielded pools is subject to the balance in your account.';
+    }
+  }, [currentTxType]);
+
   const { balances, isLoading: isBalancesLoading } = useCurrenciesBalances(
     allCurrencies,
     srcTypedChainId ?? undefined,
@@ -127,7 +136,7 @@ const SelectToken: FC = () => {
         unavailableTokens={[]} // TODO: Add unavailable tokens
         onChange={handleTokenChange}
         onClose={() => handleClose()}
-        txnType={currentTxType}
+        alertTitle={alertTitle}
       />
     </SlideAnimation>
   );
