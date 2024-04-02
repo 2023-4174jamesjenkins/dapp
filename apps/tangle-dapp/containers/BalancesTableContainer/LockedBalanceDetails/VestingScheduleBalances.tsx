@@ -1,4 +1,4 @@
-import { BN, BN_ZERO } from '@polkadot/util';
+import { BN, BN_ZERO, formatDecimal } from '@polkadot/util';
 import { FC, useCallback } from 'react';
 
 import useVestingInfo from '../../../data/vesting/useVestingInfo';
@@ -32,10 +32,12 @@ const VestingScheduleBalances: FC = () => {
     const remaining = schedule.locked.sub(amountAlreadyVested);
     const allVested = remaining.isZero();
 
-    const status = allVested ? (
-      'All tokens have vested and are ready to be claimed.'
-    ) : amountAlreadyVested.isZero() ? (
-      'No tokens have vested yet.'
+    // The unlock column already shows a status message about the
+    // tokens being fully vested, so don't repeat it here.
+    const status = allVested ? undefined : amountAlreadyVested.isZero() ? (
+      `No tokens have vested yet. This vesting schedule will start unlocking at block #${formatDecimal(
+        schedule.startingBlock.toString()
+      )}.`
     ) : (
       <>
         <strong>{formatTokenBalance(amountAlreadyVested)}</strong> has vested,
@@ -43,11 +45,7 @@ const VestingScheduleBalances: FC = () => {
       </>
     );
 
-    return (
-      <div key={index} className="flex flex-row justify-start items-center">
-        <BalanceCell amount={schedule.locked} status={status} />
-      </div>
-    );
+    return <BalanceCell key={index} amount={schedule.locked} status={status} />;
   });
 };
 
