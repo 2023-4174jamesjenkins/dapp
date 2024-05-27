@@ -8,13 +8,13 @@ import svgr from 'vite-plugin-svgr'; // transform svg to react component
 
 export default defineConfig({
   root: __dirname,
-  cacheDir: '../../node_modules/.vite/libs/icons-vite',
+  cacheDir: '../../node_modules/.vite/libs/icons',
 
   plugins: [
     react(),
     nxViteTsPaths(),
     dts({
-      entryRoot: 'src',
+      entryRoot: './',
       tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),
     }),
     svgr(),
@@ -28,7 +28,7 @@ export default defineConfig({
   // Configuration for building your library.
   // See: https://vitejs.dev/guide/build.html#library-mode
   build: {
-    outDir: '../../dist/libs/icons-vite',
+    outDir: '../../dist/libs/icons',
     emptyOutDir: true,
     reportCompressedSize: true,
     commonjsOptions: {
@@ -37,7 +37,7 @@ export default defineConfig({
     lib: {
       // Could also be a dictionary or array of multiple entry points.
       entry: 'src/index.ts',
-      name: 'icons-vite',
+      name: 'icons',
       fileName: 'index',
       // Change this to the formats you want to support.
       // Don't forget to update your package.json as well.
@@ -54,14 +54,14 @@ export default defineConfig({
   test: {
     globals: true,
     cache: {
-      dir: '../../node_modules/.vitest/libs/icons-vite',
+      dir: '../../node_modules/.vitest/libs/icons',
     },
     environment: 'jsdom',
     include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     includeSource: ['src/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../coverage/libs/icons-vite',
+      reportsDirectory: '../../coverage/libs/icons',
       provider: 'v8',
     },
   },
