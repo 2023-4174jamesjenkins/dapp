@@ -60,10 +60,10 @@ export default function TokenList({
       overrideTitleProps={{
         variant: 'h4',
       }}
-      title={`Select a token`}
+      title={`Select an asset`}
       popularTokens={[]}
       selectTokens={selectableTokens}
-      unavailableTokens={[]} // TODO: Add unavailable tokens
+      unavailableTokens={[]}
       onChange={handleTokenChange}
       {...props}
       onClose={onClose}
